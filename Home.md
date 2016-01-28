@@ -1,5 +1,8 @@
-# CripWeb
+# Crip Node crip-web
 
-Status: completed
+crip-web is gulp extension to avoid boilerplate code in gulpfile.js. It allows to write short and easy undertable code compilation methods. Each method in it is configurable and fit to developer needs. Allows to write custom gulp tasks and register them to core same, as existing methods.
 
-`v2 in development`
+
+***
+
+`v2 in development` - create more readable code for dev
