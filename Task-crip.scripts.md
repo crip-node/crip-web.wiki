@@ -1,4 +1,4 @@
-# crip.scripts( name, src [, output , outputFileName , base ] )
+### crip.scripts( name, src [, output , outputFileName , base ] )
 
 ##### name
 Type: `string`
