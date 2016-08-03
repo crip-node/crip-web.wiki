@@ -13,3 +13,5 @@ crip-web is gulp extension to avoid boilerplate code in gulpfile.js. It allows t
 ### TODO:
  - Allows to write custom gulp tasks and register them to core same, as existing methods.
  - Add typescript compilation.
+ - Watch task should not have files to watch if it runs crip defined task, it should get files from tasks.
+ - Add webpack task.
