@@ -6,12 +6,13 @@ crip-web is gulp extension to avoid boilerplate code in gulpfile.js. It allows t
 - [copy](https://github.com/crip-node/crip-web/wiki/Task-crip.copy)
 - [watch](https://github.com/crip-node/crip-web/wiki/Task-crip.watch)
 - [scripts](https://github.com/crip-node/crip-web/wiki/Task-crip.scripts)
-- [styles](https://github.com/crip-node/crip-web/wiki/Task-crip.styles)
-- [sass](https://github.com/crip-node/crip-web/wiki/Task-crip.sass)
+- [webpack](https://github.com/crip-node/crip-web-webpack): execute webpack (external);
+
+## Define your own plugin
+
+You can easily define your own methods for cripweb. As an sample for source code take look at [cripweb-webpack](https://github.com/crip-node/crip-web-webpack/blob/master/index.js).
+
 
 
 ### TODO:
- - Allows to write custom gulp tasks and register them to core same, as existing methods.
- - Add typescript compilation.
- - Watch task should not have files to watch if it runs crip defined task, it should get files from tasks.
- - Add webpack task.
+ - Add documentation for external plugin registration.
