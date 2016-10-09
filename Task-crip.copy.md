@@ -1,25 +1,25 @@
-### crip.copy( name, src [, output , base ] )
+### crip.copy( taskName, globs [, outputPath [, prependPath ] ] )
 
-##### name
+##### taskName
 Type: `string`
 
-Task name for gulp output. Will be prefixed with `copy-`.
+Task name for gulp output. Will be prefixed with `copy-` to be unique in gulp.
 
-##### src
+##### globs
 Type: `string` or `array`
 
-Glob or array of globs to read.
+Glob or array of globs to read and listenned on watch-globs task.
 
-##### output
+##### outputPath
 Type: `string`
 
 The path (output folder) to write files to.
-By default is used configuration ``copy.otput`` value (``./assets/build``).
+By default is used configuration `copy.otput` value (`{assetsDist}`).
 
-##### base
+##### prependPath
 Type: `string`
 
-The place where patterns starting with / will be mounted onto `src` items.
+The place where patterns starting with / will be mounted onto `globs` items.
 By default is used configuration `copy.base` value (`empty string`).
 
 ```js
@@ -33,8 +33,8 @@ cripweb(gulp)(function (crip) {
     // Will copy 'assets/build/js/vendor.js', 'assets/build/js/core.js' and 
     //  'assets/build/js/app.js' to './application/scripts/' folder
 
-    crip.config.set('copy', {base: 'assets/src', output: 'assets/copy'})
-        .copy('src-clone', 'css/**/*', crip.config.get('copy.output') + '/css'); 
+    crip.config.set('copy', {base: 'assets/src', output: 'assets/copy'});
+    crip.copy('src-clone', 'css/**/*', crip.config.get('copy.output') + '/css'); 
     // Will make available gulp task 'copy-src-clone'
     // After this configuration change this task will copy all files and folders 
     //  from './assets/src/css/' to './assets/copy/css' folder
