@@ -1,31 +1,34 @@
-### crip.scripts( name, src [, output , outputFileName , base ] )
+### crip.scripts( taskName, globs [ [, outputPath ] , outputFileName [, prependPath ] ] )
 
-##### name
+By Default uglify and sourcemaps are enabled. (For minified file versions sourcemaps are disabled and they may be used in production)
+
+##### taskName
 Type: `string`
 
 Task name for gulp output. Will be prefixed with `scripts-`.
 
-##### src
+##### globs
 Type: `string` or `array`
 
 Glob or array of globs to read.
 
-##### output
+##### outputPath
 Type: `string`
 
 The path (output folder) to write files to.
-By default is used configuration `js.output` value (`./assets/build/js`).
+By default is used configuration `js.output` value (`{assetsDist}\\js`).
 
 ##### outputFileName
+Type: `string` or `boolean`
+
+The name of concatenated file. By default/on 'true' value will be used `taskName` property without task prefix.
+If file name is not presented or value is `false` - files will not be concanateted and will be copied and uglified.
+
+##### prependPath
 Type: `string`
 
-The name of concatenated file. By default will be used `name` property without task prefix.
-
-##### base
-Type: `string`
-
-The place where patterns starting with / will be mounted onto `src` items.
-By default is used configuration `js.base` value (`./assets/src/js`).
+The place where patterns starting with / will be mounted onto `globs` items.
+By default is used configuration `js.base` value (`{assetsSrc}\\js`).
 
 ```js
 var gulp = require('gulp'),
@@ -37,13 +40,6 @@ cripweb(gulp)(function (crip) {
     // Will make available gulp tasks 'scripts' and 'scripts-build'
     // Will concatenate and copy files 'assets/src/js/index.js' and 'assets/src/js/components/*.js' to 
     //  'assets/build/js/app-scripts.js' and 'assets/build/js/app-scripts.min.js' files
-
-    // If outputFileName is not presented, task name will be used for new file names:
-
-    crip.scripts('build-2', ['components/*.js', 'index.js'], 'assets/build/js', 'assets/src/js');
-    // Will make available gulp task 'scripts-build-2'
-    // Will concatenate and copy files 'assets/src/js/index.js' and 'assets/src/js/components/*.js' to 
-    //  'assets/build/js/build-2.js' and 'assets/build/js/build-2.min.js' files
 
     // If outputFileName is presented as boolean, it is used af flag for concatenation:
 
