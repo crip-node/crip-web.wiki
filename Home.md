@@ -16,5 +16,4 @@ You can easily define your own methods for cripweb. As an sample for source code
 
 ### TODO:
  - Add documentation for external plugin registration.
- - Fix issue with watch task heararhy
  - Concating js files char ';' should be appended to avoid joined files errors
