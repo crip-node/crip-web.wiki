@@ -16,4 +16,4 @@ You can easily define your own methods for cripweb. As an sample for source code
 
 ### TODO:
  - Add documentation for external plugin registration.
- - Concating js files char ';' should be appended to avoid joined files errors
+ - Add documentation for default configurations of each task.
